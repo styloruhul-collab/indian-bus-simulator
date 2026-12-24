@@ -1,0 +1,18 @@
+<linker>
+  <!-- Preserve all game scripts for IL2CPP -->
+  <assembly fullname="Assembly-CSharp" preserve="all" />
+  <assembly fullname="IndianBusSimulator.Core" preserve="all" />
+
+  <!-- Preserve Newtonsoft JSON -->
+  <assembly fullname="Newtonsoft.Json" preserve="all" />
+
+  <!-- Preserve UnityEngine.UI for menus -->
+  <assembly fullname="UnityEngine.UI" preserve="all" />
+
+  <!-- Preserve TextMeshPro -->
+  <assembly fullname="Unity.TextMeshPro" preserve="all" />
+
+  <!-- Preserve types used with reflection -->
+  <type fullname="UnityEngine.ScriptableObject" preserve="all" />
+  <type fullname="UnityEngine.MonoBehaviour" preserve="all" />
+</linker>

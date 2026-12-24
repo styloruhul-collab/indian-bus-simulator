@@ -1,0 +1,92 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version number'
+        required: false
+        default: '1.0.0'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Build APK
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        lfs: true
+
+    - name: Cache Unity
+      uses: actions/cache@v4
+      with:
+        path: |
+          Library
+          Temp
+        key: unity-library-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+        restore-keys: |
+          unity-library-
+
+    - name: Build Android APK
+      uses: game-ci/unity-builder@v4
+      env:
+        UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+        UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+      with:
+        targetPlatform: Android
+        buildName: IndianBusSimulator
+        buildMethod: BuildScript.BuildAndroid
+        customParameters: -nographics
+
+    - name: Build Android AAB (Play Store)
+      uses: game-ci/unity-builder@v4
+      env:
+        UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+        UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+      with:
+        targetPlatform: Android
+        buildName: IndianBusSimulator
+        buildMethod: BuildScript.BuildAndroidAAB
+        customParameters: -nographics
+
+    - name: Upload APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: IndianBusSimulator-APK
+        path: Builds/*.apk
+        retention-days: 30
+
+    - name: Upload AAB
+      uses: actions/upload-artifact@v4
+      with:
+        name: IndianBusSimulator-AAB
+        path: Builds/*.aab
+        retention-days: 30
+
+    - name: Upload to Release
+      if: github.ref == 'refs/heads/main'
+      uses: softprops/action-gh-release@v1
+      with:
+        files: |
+          Builds/*.apk
+          Builds/*.aab
+        tag_name: v${{ github.event.inputs.version || '1.0.0' }}
+        name: Indian Bus Simulator v${{ github.event.inputs.version || '1.0.0' }}
+        body: |
+          🇮🇳 Indian Bus Simulator - Android Build
+          
+          **Download:**
+          - APK: Test on your phone
+          - AAB: Upload to Play Store
+          
+          **Requirements:**
+          - Android 10+ (API 29)
+          - ARM64 processor

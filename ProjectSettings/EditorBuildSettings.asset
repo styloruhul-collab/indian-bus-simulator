@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Menu/MainMenu.unity
+    guid: 00000000000000000000000000000001
+  - enabled: 1
+    path: Assets/Scenes/Cities/City_Delhi.unity
+    guid: 00000000000000000000000000000002
+  - enabled: 1
+    path: Assets/Scenes/Cities/City_Mumbai.unity
+    guid: 00000000000000000000000000000003
+  - enabled: 1
+    path: Assets/Scenes/Cities/City_Kolkata.unity
+    guid: 00000000000000000000000000000004
+  - enabled: 1
+    path: Assets/Scenes/Cities/City_Bangalore.unity
+    guid: 00000000000000000000000000000005
+  - enabled: 1
+    path: Assets/Scenes/Cities/City_Chennai.unity
+    guid: 00000000000000000000000000000006
+  - enabled: 1
+    path: Assets/Scenes/Cities/City_Hyderabad.unity
+    guid: 00000000000000000000000000000007
+  m_configObjects: {}

@@ -1,0 +1,44 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Unity YAML files - normalize line endings
+*.unity text eol=lf
+*.prefab text eol=lf
+*.asset text eol=lf
+*.mat text eol=lf
+*.anim text eol=lf
+*.controller text eol=lf
+*.physicMaterial text eol=lf
+
+# C# scripts
+*.cs text eol=lf
+
+# Docs
+*.md text eol=lf
+*.txt text eol=lf
+
+# Shell scripts - MUST have LF
+*.sh text eol=lf
+
+# Windows scripts - MUST have CRLF
+*.bat text eol=crlf
+
+# JSON
+*.json text eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.tga binary
+*.psd binary
+*.fbx binary
+*.obj binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.mp4 binary
+*.unitypackage binary
+*.apk binary
+*.aab binary
